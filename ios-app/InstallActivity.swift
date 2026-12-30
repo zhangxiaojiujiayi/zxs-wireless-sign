@@ -449,21 +449,12 @@ final class InstallActivity {
         // A task iOS only queues would start after the user stopped waiting.
         request.strategy = .fail
         taskID = identifier
-        if #available(iOS 27.0, *) {
-            // Not from the main thread, the header says.
-            Task.detached { [weak self] in
-                do {
-                    try await BGTaskScheduler.shared.submitTaskRequest(request)
-                } catch {
-                    await self?.taskRefused(identifier, error)
-                }
-            }
-        } else {
-            do {
-                try BGTaskScheduler.shared.submit(request)
-            } catch {
-                taskRefused(identifier, error)
-            }
+        // ZXS V1.0: always the pre-iOS 27 submit path so this builds with
+        // the iOS 26 SDK on macos-26 runners.
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            taskRefused(identifier, error)
         }
         return true
     }
