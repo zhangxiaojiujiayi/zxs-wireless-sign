@@ -27,7 +27,7 @@ workflows:
           xcodebuild -version
           cargo --version
           xcodegen --version
-      - name: Restore 晓石续签 icons
+      - name: Restore 晓石续签 icons (pre-rendered refresh-arrow PNGs, no font)
         script: python3 scripts/zxs-icons.py
       - name: Build unsigned IPA
         script: |
