@@ -9,7 +9,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>SideInstaller</string>
+	<string>晓石续签</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -21,7 +21,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.frizzlem.sideinstaller.ipa</string>
+				<string>xyz.120207.signer.ipa</string>
 				<string>com.apple.itunes.ipa</string>
 			</array>
 		</dict>
@@ -34,7 +34,7 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.frizzlem.sideinstaller.mobiledevicepairing</string>
+				<string>xyz.120207.signer.mobiledevicepairing</string>
 			</array>
 		</dict>
 	</array>
@@ -52,7 +52,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.frizzlem.sideinstaller</string>
+			<string>xyz.120207.signer</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>sideinstaller</string>
@@ -124,7 +124,7 @@
 				<string>IPA</string>
 			</dict>
 			<key>UTTypeIdentifier</key>
-			<string>com.frizzlem.sideinstaller.ipa</string>
+			<string>xyz.120207.signer.ipa</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -152,7 +152,7 @@
 				<string>PAIR</string>
 			</dict>
 			<key>UTTypeIdentifier</key>
-			<string>com.frizzlem.sideinstaller.mobiledevicepairing</string>
+			<string>xyz.120207.signer.mobiledevicepairing</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
