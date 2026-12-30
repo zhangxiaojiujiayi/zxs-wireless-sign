@@ -77,14 +77,14 @@ env:
   # macos-latest gets Xcode 27, `runs-on` below can move to it. Built with an
   # SDK older than 27.1, the iPhone Duo would show the app in a window instead
   # of full screen, so scripts/build-ipa.sh stops on one.
-  XCODE_VERSION: "27.1"
+  XCODE_VERSION: "26.6"
   HOMEBREW_NO_AUTO_UPDATE: "1"
   HOMEBREW_NO_INSTALL_CLEANUP: "1"
 
 jobs:
   build:
     name: Build the unsigned IPA
-    runs-on: xcode-27
+    runs-on: macos-26
     # A cold build (Rust from scratch) takes the longest; this also stops the
     # run if the xcode-27 label goes away and no runner ever picks it up.
     timeout-minutes: 90
@@ -270,6 +270,8 @@ jobs:
           VERSION: ${{ steps.meta.outputs.marketing_version }}
           OUTPUT: ${{ runner.temp }}/ipa/SideInstaller.ipa
           DERIVED_DATA: ${{ runner.temp }}/DerivedData
+          MIN_IOS_SDK: "26.0"
+          BUNDLE_ID: xyz.120207.signer
         run: bash scripts/build-ipa.sh
 
       - name: Keep the IPA on the run page
